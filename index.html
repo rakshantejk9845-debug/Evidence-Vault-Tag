@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evidence Vault Tag</title>
+  <meta name="claude:search" content="A demo dashboard for watching the security status of a container. It shows system, container and monitoring status with a Check Status button, in a minimalist navy and teal design. The readings are simulated.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <span class="brand">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+        Evidence Vault Tag
+      </span>
+      <span class="badge">Demo data</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Container security</h1>
+    <p id="summary" class="summary" aria-live="polite">Checking status...</p>
+
+    <section class="cards" aria-label="Current status">
+      <article class="card" id="card-system">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v9"/><path d="M6.5 6.5a8 8 0 1 0 11 0"/></svg>
+        <h2>System</h2>
+        <p class="value">Checking...</p>
+      </article>
+
+      <article class="card" id="card-container">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <h2>Container</h2>
+        <p class="value">Checking...</p>
+      </article>
+
+      <article class="card" id="card-monitoring">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg>
+        <h2>Monitoring</h2>
+        <p class="value">Checking...</p>
+      </article>
+    </section>
+
+    <button type="button" id="check-button">Check Status</button>
+    <p class="last-checked">Last checked: <span id="last-checked">not yet</span></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

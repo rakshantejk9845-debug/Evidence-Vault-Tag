@@ -1,0 +1,109 @@
+/* 1. Theme colours: change them here and the whole page updates */
+:root {
+  --navy: #142D40;
+  --teal: #2695A5;
+  --white: #FFFFFF;
+  --grey: #F2F4F5;
+  --border: #DDE2E5;
+  --alert: #B45309;   /* used only when something is wrong */
+}
+
+/* 2. Basic page setup */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--grey);
+  color: var(--navy);
+  line-height: 1.5;
+}
+
+.wrap { max-width: 900px; margin: 0 auto; padding: 0 20px; }
+
+/* 3. Top bar */
+.topbar { background: var(--navy); color: var(--white); padding: 16px 0; }
+
+.topbar-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+
+.badge {
+  font-size: 0.8rem;
+  border: 1px solid var(--teal);
+  border-radius: 20px;
+  padding: 2px 10px;
+  white-space: nowrap;
+}
+
+/* 4. Icons */
+.icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: var(--teal);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 5. Heading */
+main.wrap { padding-top: 32px; padding-bottom: 40px; text-align: center; }
+h1 { font-size: 1.6rem; }
+.summary { margin: 4px 0 24px; }
+
+/* 6. Status cards: one column on phones */
+.cards { display: grid; gap: 14px; }
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--teal);
+  border-radius: 10px;
+  padding: 22px;
+}
+
+.card h2 {
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-top: 8px;
+  opacity: 0.7;
+}
+
+.card .value { font-size: 1.2rem; font-weight: 700; }
+
+.card.alert { border-top-color: var(--alert); }
+.card.alert .icon { stroke: var(--alert); }
+.card.alert .value { color: var(--alert); }
+
+/* 7. Check Status button */
+button {
+  width: 100%;
+  margin-top: 28px;
+  padding: 16px 40px;
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--navy);
+  background: var(--teal);
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+button:hover { filter: brightness(1.08); }
+button:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+button:disabled { opacity: 0.6; cursor: wait; }
+
+.last-checked { margin-top: 12px; font-size: 0.9rem; opacity: 0.75; }
+
+/* 8. Wider screens: three cards side by side */
+@media (min-width: 640px) {
+  .cards { grid-template-columns: repeat(3, 1fr); }
+  button { width: auto; min-width: 260px; }
+}
