@@ -1,50 +1,137 @@
-# Evidence Vault Tag Monitor
-Link for model website for the project:https://rakshantejk9845-debug.github.io/Evidence-Vault-Tag/
-Link for live 3D working model with working dashboard:https://astonishing-marzipan-918db2.netlify.app/
-Link for Testing Report:https://evidence-testingreport-6cba8e.netlify.app
-A simple, modern, and beginner-friendly web dashboard that simulates monitoring a smart security container using **HTML, CSS, and JavaScript**.
+# 🔐 Evidence Vault Tag
+### Smart Tamper Detection & Digital Evidence Monitoring System
 
-No physical hardware or external libraries are required—all sensor values are simulated directly in the browser.
+## 1. Introduction
 
-## Features
+Evidence Vault Tag is a smart security monitoring system designed to improve the safety of important evidence and stored items inside secured containers. It uses sensor-based monitoring and a digital dashboard to identify changes in container status.
 
-- **Container Status Card:** Clearly shows whether the container (`EVT-001`) is **CLOSED** or **OPEN**, along with seal state and last updated time.
-- **Simulate Tampering Button:** Triggers an immediate tamper alert, switches the container to **OPEN**, breaks the magnetic sensor seal, raises the simulated LDR light reading, and displays a clear warning banner.
-- **Close Container Button:** Re-secures the container back to **CLOSED**, resets both sensors to safe readings, and shows a clear success message.
-- **Sensor Status Cards:**
-  - **LDR Light Sensor:** Displays simulated brightness (`lux`) with a visual bar and `NORMAL` / `ALERT` badge.
-  - **Magnetic Sensor:** Displays contact state (`Closed` / `Open`) and `INTACT` / `BROKEN` badge.
-- **Activity History:** Automatically logs every action with date, time, description, and status indicator. Includes a **Clear History** button.
-- **Responsive Design:** Dark blue and white theme that adapts smoothly to desktops, tablets, and mobile phones.
+The project combines hardware components, software monitoring, and an interactive 3D model to demonstrate a smarter approach to container security.
 
-## Project Files
+## 2. Problem Statement
 
-```text
-evidence-vault-tag-monitor/
-├── index.html   # Page structure and dashboard layout
-├── style.css    # Dark blue & white theme and responsive styling
-├── script.js    # Interactive buttons, simulated sensors, and activity log
-└── README.md    # Setup and usage instructions
-```
+Traditional storage containers may not provide an immediate indication when someone attempts to open or disturb them without authorization. Manual monitoring can be difficult, especially when important evidence or valuable items need to be stored securely.
 
-## How to Run
+Therefore, a simple and affordable monitoring system is needed to detect possible tampering and provide clear status information.
 
-### Option 1: Open directly in your browser (Simplest)
-1. Open the `evidence-vault-tag-monitor` folder.
-2. Double-click **`index.html`**.
-3. It will open in your default web browser (Chrome, Edge, Firefox, etc.) and work immediately.
+## 3. Objectives
 
-### Option 2: Using VS Code Live Server
-1. Open the `evidence-vault-tag-monitor` folder in Visual Studio Code.
-2. Install the **Live Server** extension (if not already installed).
-3. Right-click `index.html` and select **Open with Live Server**.
+- To develop a smart container monitoring system using ESP32.
+- To detect possible unauthorized access using sensors.
+- To display container status through an OLED display.
+- To develop a user-friendly digital monitoring dashboard.
+- To demonstrate the system through an interactive 3D model.
+- To explore future possibilities for wireless alerts and activity tracking.
 
-## How It Works (For Beginners)
+## 4. Proposed Solution
 
-- `index.html` defines the header, alert banner, three status cards, control buttons, and activity history list.
-- `style.css` defines color variables at the top (`:root`) so you can easily tweak the dark blue and white palette.
-- `script.js` tracks three simple state variables:
-  - `isContainerOpen` (`true` or `false`)
-  - `ldrLux` (simulated light reading in lux)
-  - `isMagnetIntact` (`true` or `false`)
-  When you click a button, JavaScript updates those variables, refreshes the cards, displays a success or warning banner, and adds a timestamped entry to the activity history.
+Evidence Vault Tag provides a sensor-based monitoring concept using an ESP32 microcontroller, LDR sensor, and magnetic sensor.
+
+The sensors monitor changes in the container's condition. The ESP32 processes the sensor inputs and displays the corresponding status on an OLED screen.
+
+A digital dashboard and interactive 3D model demonstrate the monitoring process, container status, sensor information, and simulated tamper alerts.
+
+## 5. Societal Relevance
+
+Evidence Vault Tag aims to support better security and monitoring of important stored items.
+
+Potential applications include:
+
+- Evidence storage and management.
+- Laboratory sample storage.
+- Secure document storage.
+- Monitoring valuable items in storage facilities.
+- Educational demonstrations of smart security systems.
+
+The project promotes awareness of digital monitoring, affordable security solutions, and the use of IoT technology for practical problems.
+
+## 6. Key Features
+
+- **Tamper Detection:** Identifies possible unauthorized container access.
+- **Sensor Monitoring:** Demonstrates light and magnetic sensor status.
+- **Interactive Dashboard:** Displays container status and monitoring information.
+- **3D Visualization:** Provides an interactive virtual representation of the gadget.
+- **Activity History:** Displays recorded activities with date and time.
+- **Security Status:** Indicates whether the container is closed, open, or in a tampered state.
+
+## 7. Hardware Components
+
+- ESP32 DevKit V1
+- OLED Display (SSD1306)
+- LDR Light Sensor (LM393)
+- Magnetic Reed Sensor Module (KY-025)
+- Push Buttons
+- Connecting Wires
+
+## 8. Project Demonstrations
+
+### A. Main Project Website
+
+The main website provides an overview of the Evidence Vault Tag project and its monitoring interface.
+
+🔗 https://rakshantejk9845-debug.github.io/Evidence-Vault-Tag/
+
+### B. Live 3D Working Model
+
+An interactive virtual model with a 3D visualization and monitoring dashboard to demonstrate the gadget's working concept.
+
+🔗 https://astonishing-marzipan-918db2.netlify.app/
+
+### C. Software Testing Report
+
+A separate report documenting software testing, functionality checks, and validation results.
+
+🔗 https://evidence-testingreport-6cba8e.netlify.app/
+
+## 9. Testing and Validation
+
+The software demonstration includes testing of:
+
+- Dashboard functionality.
+- Container status updates.
+- Simulated tamper alerts.
+- Interactive buttons.
+- Activity history.
+- Responsive user interface.
+
+Refer to the testing report for further details.
+
+## 10. Future Improvements
+
+- Complete integration with physical ESP32 hardware.
+- Real-time sensor data monitoring.
+- Wireless notifications for tamper alerts.
+- Improved data storage and activity logging.
+- Enhanced security and evidence tracking.
+
+## 11. Technologies and Tools Used
+
+**Hardware:**
+- ESP32
+- OLED Display
+- LDR Sensor
+- Magnetic Reed Sensor
+
+**Software:**
+- HTML
+- CSS
+- JavaScript
+- GitHub
+- GitHub Pages
+- Netlify
+- Antigravity AI
+
+## 12. Developed By
+
+**Rakshan Tej K**
+
+First-Year Engineering Student  
+Computer Science and Engineering 
+
+**Institution:** RV College of Engineering (RVCE),Bangalore 
+
+**Project:** Evidence Vault Tag  
+**Project Type:** Experiential Learning (EL) Project
+
+---
+
+⭐ *Evidence Vault Tag – Protecting What Matters Through Smart Monitoring.*
