@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evidence Vault Tag Monitor</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- =========================================================
+       TOP HEADER (Dark Blue Theme with Project Name & Status)
+       ========================================================= -->
+  <header class="site-header">
+    <div class="container header-content">
+      <div class="brand">
+        <!-- Simple Shield / Vault SVG Icon -->
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+            <rect x="9" y="10" width="6" height="5" rx="1" />
+            <path d="M10.5 10V8.5a1.5 1.5 0 0 1 3 0V10" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Evidence Vault Tag Monitor</h1>
+          <p class="brand-subtitle">Smart Security Container Monitoring Dashboard</p>
+        </div>
+      </div>
+
+      <div class="header-meta">
+        <span id="liveBadge" class="live-badge live-safe">
+          <span class="pulse-dot"></span>
+          <span id="liveBadgeText">Monitoring Active</span>
+        </span>
+        <span id="headerClock" class="header-clock" aria-label="Current time">--:--:--</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN DASHBOARD CONTENT
+       ========================================================= -->
+  <main class="container main-content">
+
+    <!-- Dynamic Success / Warning Notification Banner -->
+    <section id="alertBanner" class="alert-banner alert-success" role="status" aria-live="polite">
+      <div class="alert-icon" id="alertIcon" aria-hidden="true">
+        <!-- Icon is updated dynamically by JavaScript -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+          <polyline points="22 4 12 14.01 9 11.01" />
+        </svg>
+      </div>
+      <div class="alert-text">
+        <strong id="alertTitle">System Secure</strong>
+        <p id="alertMessage">Container EVT-001 is closed and all simulated sensors report normal readings.</p>
+      </div>
+    </section>
+
+    <!-- Status Cards Grid: Container Status + LDR Sensor + Magnetic Sensor -->
+    <section class="cards-grid" aria-label="Container and sensor status">
+
+      <!-- Card 1: Main Container Status -->
+      <article id="containerCard" class="card status-card card-closed">
+        <div class="card-header">
+          <span class="card-label">Container Status</span>
+          <span class="tag-pill">ID: EVT-001</span>
+        </div>
+
+        <div class="status-main">
+          <div id="containerIcon" class="status-icon-box" aria-hidden="true">
+            <!-- Lock icon updated by JS -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <rect x="4" y="11" width="16" height="10" rx="2" />
+              <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+            </svg>
+          </div>
+          <div>
+            <p class="status-caption">Current State</p>
+            <h2 id="containerStatusText" class="status-value">CLOSED</h2>
+          </div>
+        </div>
+
+        <div class="card-footer-info">
+          <div class="info-row">
+            <span>Security Seal</span>
+            <strong id="sealStatusText">Secured</strong>
+          </div>
+          <div class="info-row">
+            <span>Last Updated</span>
+            <strong id="lastUpdatedText">--</strong>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 2: LDR (Light Dependent Resistor) Sensor -->
+      <article id="ldrCard" class="card sensor-card sensor-normal">
+        <div class="card-header">
+          <span class="card-label">LDR Light Sensor</span>
+          <span id="ldrBadge" class="mini-badge badge-safe">NORMAL</span>
+        </div>
+
+        <div class="status-main">
+          <div class="sensor-icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <line x1="12" y1="2" x2="12" y2="4" />
+              <line x1="12" y1="20" x2="12" y2="22" />
+              <line x1="4.93" y1="4.93" x2="6.34" y2="6.34" />
+              <line x1="17.66" y1="17.66" x2="19.07" y2="19.07" />
+              <line x1="2" y1="12" x2="4" y2="12" />
+              <line x1="20" y1="12" x2="22" y2="12" />
+              <line x1="4.93" y1="19.07" x2="6.34" y2="17.66" />
+              <line x1="17.66" y1="6.34" x2="19.07" y2="4.93" />
+            </svg>
+          </div>
+          <div>
+            <p class="status-caption">Light Reading</p>
+            <h3 id="ldrStatusText" class="sensor-value">Dark (Safe)</h3>
+          </div>
+        </div>
+
+        <div class="meter-section">
+          <div class="info-row">
+            <span>Simulated Brightness</span>
+            <strong id="ldrValueText">12 lux</strong>
+          </div>
+          <div class="meter-track" aria-hidden="true">
+            <div id="ldrMeterBar" class="meter-fill meter-safe" style="width: 8%;"></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Card 3: Magnetic Reed Sensor -->
+      <article id="magneticCard" class="card sensor-card sensor-normal">
+        <div class="card-header">
+          <span class="card-label">Magnetic Sensor</span>
+          <span id="magneticBadge" class="mini-badge badge-safe">INTACT</span>
+        </div>
+
+        <div class="status-main">
+          <div class="sensor-icon-box" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 4v8a6 6 0 0 0 12 0V4h-4v8a2 2 0 0 1-4 0V4H6z" />
+              <line x1="6" y1="8" x2="10" y2="8" />
+              <line x1="14" y1="8" x2="18" y2="8" />
+            </svg>
+          </div>
+          <div>
+            <p class="status-caption">Contact State</p>
+            <h3 id="magneticStatusText" class="sensor-value">Closed (Locked)</h3>
+          </div>
+        </div>
+
+        <div class="meter-section">
+          <div class="info-row">
+            <span>Magnetic Field</span>
+            <strong id="magneticValueText">Detected</strong>
+          </div>
+          <div class="meter-track" aria-hidden="true">
+            <div id="magneticMeterBar" class="meter-fill meter-safe" style="width: 100%;"></div>
+          </div>
+        </div>
+      </article>
+
+    </section>
+
+    <!-- Control Buttons Section -->
+    <section class="card controls-card" aria-label="Container controls">
+      <div class="controls-info">
+        <h2 class="section-title">Simulation Controls</h2>
+        <p class="section-subtitle">
+          Test container alerts using simulated sensor data without physical hardware.
+        </p>
+      </div>
+
+      <div class="controls-buttons">
+        <button id="tamperBtn" class="btn btn-danger" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+            <line x1="12" y1="9" x2="12" y2="13" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          <span>Simulate Tampering</span>
+        </button>
+
+        <button id="closeBtn" class="btn btn-primary" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="11" width="16" height="10" rx="2" />
+            <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+          </svg>
+          <span>Close Container</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Activity History Section -->
+    <section class="card history-card" aria-label="Activity history">
+      <div class="history-header">
+        <div>
+          <h2 class="section-title">Activity History</h2>
+          <p class="section-subtitle">Recent container and sensor events with date and time.</p>
+        </div>
+        <div class="history-actions">
+          <span id="historyCount" class="count-pill">1 event</span>
+          <button id="clearLogBtn" class="btn-outline" type="button">Clear History</button>
+        </div>
+      </div>
+
+      <div class="history-list-wrapper">
+        <ul id="historyList" class="history-list">
+          <!-- Activity items are added automatically by JavaScript -->
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Simple Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <p>Evidence Vault Tag Monitor &bull; Simulated sensor data enabled (no hardware required).</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
