@@ -130,7 +130,7 @@ Computer Science and Engineering
 **Institution:** RV College of Engineering (RVCE),Bangalore 
 
 **Project:** Evidence Vault Tag  
-**Project Type:** Experiential Learning (EL) Project
+
 
 ---
 
